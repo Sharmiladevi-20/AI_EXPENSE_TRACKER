@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Expense Tracker</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h2>Expense Chatbot</h2>
+
+<input id="msg" placeholder="Type message">
+<button onclick="send()">Send</button>
+
+<div id="chat"></div>
+
+<script>
+
+function send(){
+
+let input = document.getElementById("msg")
+let msg = input.value
+
+fetch("/chat",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({message:msg})
+})
+
+.then(res => res.json())
+
+.then(data => {
+document.getElementById("chat").innerHTML +=
+"<p><b>Bot:</b> " + data.reply + "</p>";
+
+input.value = ""   // clears textbox
+})
+
+.catch(error => {
+document.getElementById("chat").innerHTML +=
+"<p style='color:red'>Error connecting to server</p>";
+console.error(error);
+});
+
+}
+
+</script>
+
+</body>
+</html>
